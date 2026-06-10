@@ -10,9 +10,9 @@ Preprint: [arXiv:2606.05882](https://arxiv.org/abs/2606.05882)
 
 The project studies how the informational composition of market order flow affects the profitability of competing market makers. The central variable is the market informedness ratio
 
-$$
+```math
 \psi \in [0,1],
-$$
+```
 
 where $\psi$ is the fraction of market-taker flow that reacts to mispricing between a latent fundamental value and the observable market state. The key economic tension is that informed order flow is toxic for liquidity providers through adverse selection, but it can also improve price discovery by reducing persistent mispricing. In this richer limit-order-book setting, the paper finds that the price-discovery channel can dominate: market-maker profitability tends to increase as market informedness rises, although the relationship is stochastic and locally non-monotone.
 
@@ -33,39 +33,39 @@ This codebase implements the main simulation, training, evaluation, calibration,
 
 Market makers act on a fixed decision grid
 
-$$
+```math
 0=t_0^{\mathrm{dec}} < t_1^{\mathrm{dec}} < \cdots < t_N^{\mathrm{dec}} = T,
-$$
+```
 
 while market takers arrive in continuous time inside each interval. The limit order book stores bid and ask queues at discrete tick prices. If $B_t$ and $A_t$ denote the best bid and best ask, and $Q_t^b$, $Q_t^a$ denote the corresponding best-level depths, the market mid and microprice are
 
-$$
+```math
 M_t = \frac{B_t + A_t}{2},
-$$
+```
 
-$$
+```math
 P_t^{\mathrm{micro}}
 =
 \frac{A_t Q_t^b + B_t Q_t^a}{Q_t^a + Q_t^b}.
-$$
+```
 
 The latent fundamental value is modeled primarily as an arithmetic Brownian motion,
 
-$$
+```math
 S_t = S_0 + \sigma W_t,
-$$
+```
 
 with a zero lower bound in the simulator. Some agents observe a noisy private proxy
 
-$$
+```math
 \widetilde{S}_t^{(i)} = S_t + \varepsilon_t^{(i)}.
-$$
+```
 
 ## Market-Taker Flow
 
 Market-taker flow is a marked Hawkes process. There are $K$ size bins for market buys and $K$ size bins for market sells, hence $C=2K$ event types. The raw Hawkes intensity is
 
-$$
+```math
 \lambda_i^H(t)
 =
 \mu_i
@@ -74,46 +74,46 @@ $$
 \int_0^t
 \phi_{i \leftarrow j}(t-s)\,dN_j(s),
 \qquad i=1,\ldots,C,
-$$
+```
 
 with exponential kernels
 
-$$
+```math
 \phi_{i \leftarrow j}(u)
 =
 \sum_{r=1}^{R}
 \alpha_{ijr}e^{-\beta_{ijr}u}.
-$$
+```
 
 The raw intensity is multiplied by a microstructure and information gain. Let
 
-$$
+```math
 I_t = S_t - P_t^{\mathrm{micro}},
-$$
+```
 
 and let $\delta_t^a=A_t-P_t^{\mathrm{micro}}$ and $\delta_t^b=P_t^{\mathrm{micro}}-B_t$. The effective ask-side and bid-side gains are mixtures of uninformed and informed components:
 
-$$
+```math
 G^a(x(t))
 =
 \psi e^{-\eta\delta_t^a+\zeta I_t}
 +
 (1-\psi)e^{-\eta\delta_t^a},
-$$
+```
 
-$$
+```math
 G^b(x(t))
 =
 \psi e^{-\eta\delta_t^b-\zeta I_t}
 +
 (1-\psi)e^{-\eta\delta_t^b}.
-$$
+```
 
 The simulated effective intensity is therefore
 
-$$
+```math
 \lambda_i(t)=G_i(x(t))\lambda_i^H(t).
-$$
+```
 
 The code simulates these arrivals with an Ogata-style time-change/thinning procedure. Between events, Hawkes excitation decays deterministically. After an event, the executed market order changes the book, the Hawkes state jumps in the realized dimension, and the information gain is recomputed from the new microstructure state.
 
@@ -123,33 +123,33 @@ The paper proves finite-horizon stability guarantees for this state-dependent Ha
 
 Let $T_{\mathrm{ecs}}$ denote the amount of time during $[0,T]$ when the corrective side of the book is empty. Let
 
-$$
+```math
 N_{\max}
 =
 \frac{2D_{\mathrm{tot}}N_{\mathrm{steps}}}{q_{\min}},
-$$
+```
 
 where $D_{\mathrm{tot}}$ bounds posted depth per side at each decision time, $q_{\min}$ is the minimum executable market-order size, and $N_{\mathrm{steps}}$ is the number of decision intervals. The main stability conclusions are:
 
 1. **Non-explosion.** Under finite depth, a minimum executable size, bounded quote distances, empty-side shutdown, and a finite decision grid, the total number of market-taker events is bounded almost surely:
 
-$$
+```math
 N([0,T])
 \le
 N_{\max}.
-$$
+```
 
 2. **Exponential mispricing integrability.** Define
 
-$$
+```math
 \gamma
 =
 \psi e^{-\eta d_{\max}}\mu_{\min},
-$$
+```
 
 where $d_{\max}$ bounds admissible quote distances and $\mu_{\min}$ is the smallest baseline Hawkes intensity. On periods when the corrective side of the book is non-empty,
 
-$$
+```math
 \mathbb{E}
 \left[
 \int_0^T
@@ -159,11 +159,11 @@ e^{\zeta |I_{t^-}|}
 \right]
 \le
 \frac{N_{\max}}{\gamma}.
-$$
+```
 
 On the whole interval,
 
-$$
+```math
 \mathbb{E}
 \left[
 \int_0^T
@@ -178,13 +178,13 @@ e^{\zeta |I_{t^-}|}
 e^{\zeta\sup_{t\le T}|I_{t^-}|}
 T_{\mathrm{ecs}}
 \right].
-$$
+```
 
 The additional term isolates the only problematic periods: times when corrective liquidity is absent.
 
 3. **Occupation-time bound for large mispricing.** For every $M>0$,
 
-$$
+```math
 \mathbb{E}
 \left[
 \int_0^T
@@ -194,11 +194,11 @@ $$
 \right]
 \le
 \frac{N_{\max}}{\gamma}e^{-\zeta M}.
-$$
+```
 
 On the full interval,
 
-$$
+```math
 \mathbb{E}
 \left[
 \int_0^T
@@ -209,13 +209,13 @@ $$
 \frac{N_{\max}}{\gamma}e^{-\zeta M}
 +
 \mathbb{E}[T_{\mathrm{ecs}}].
-$$
+```
 
 This means that, away from liquidity dry-ups, the expected time spent at mispricing larger than $M$ decays exponentially in $M$.
 
 4. **Pathwise supremum tail bound.** Let
 
-$$
+```math
 \Delta_P
 =
 2d_{\max}(N_{\max}+N_{\mathrm{steps}}),
@@ -223,11 +223,11 @@ $$
 K_0
 =
 |I_0|+\Delta_P.
-$$
+```
 
 Under the Brownian fundamental specification, for every $K>K_0$,
 
-$$
+```math
 \mathbb{P}
 \left(
 \sup_{t\in[0,T]} |I_t| \le K
@@ -240,11 +240,11 @@ $$
 -
 \frac{(K-K_0)^2}{2\sigma^2T}
 \right).
-$$
+```
 
 Equivalently,
 
-$$
+```math
 \mathbb{P}
 \left(
 \sup_{t\in[0,T]} |I_t| > K
@@ -255,7 +255,7 @@ $$
 -
 \frac{(K-K_0)^2}{2\sigma^2T}
 \right).
-$$
+```
 
 Consequently, the simulated market cannot generate unbounded mispricing on a finite horizon: the endogenous price component is controlled by finite book movements, and the remaining randomness comes from the Brownian fundamental. The same Gaussian tail estimate implies finite polynomial moments of $\sup_{t\le T}|I_t|$ and sub-Gaussian-square integrability below the natural Brownian threshold.
 
@@ -272,33 +272,33 @@ Cancellations are handled deterministically rather than learned directly. The en
 
 The reward is based on changes in liquidation wealth with inventory penalties. If $c_n^{(i)}$ and $q_n^{(i)}$ are cash and inventory of agent $i$ at decision step $n$, and $P_{n,\mathrm{liq}}^{(i)}$ is the executable liquidation price excluding the agent's own resting orders, liquidation wealth is
 
-$$
+```math
 W_{n,\mathrm{liq}}^{(i)}
 =
 c_n^{(i)}
 +
 q_n^{(i)}P_{n,\mathrm{liq}}^{(i)}.
-$$
+```
 
 For non-terminal steps, the unscaled reward is
 
-$$
+```math
 \widetilde{r}_n^{(i)}
 =
 \Delta W_n^{(i)}
 -
 \phi_i(q_n^{(i)})^2\Delta t,
-$$
+```
 
 and at the terminal step the running penalty is replaced by a terminal inventory penalty,
 
-$$
+```math
 \widetilde{r}_N^{(i)}
 =
 \Delta W_N^{(i)}
 -
 \alpha_i(q_N^{(i)})^2.
-$$
+```
 
 The implementation scales rewards by the number of decision steps for numerical stability.
 
