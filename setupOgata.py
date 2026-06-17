@@ -219,12 +219,10 @@ CONFIG: Dict[str, Any] = {
             "volatility_regimes":[0.001,0.005,0.01,0.02],
         },
         "all_setup": {
-            "known":True,
-            "lambda":5/10,
-            "information_regimes":[0.0,0.01,0.05,0.1,0.2,0.3,
-                                   #0.4,0.5,0.6,0.7,0.8,0.9,
-                                   0.95,0.99,1.0],
-            "volatility_regimes":[0.001,0.005,0.01,0.02],
+                    "known":True,
+                    "lambda":5/10,
+                    "information_regimes":[0.0,0.01,0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,0.95,0.99,1.0],
+                    "volatility_regimes":[0.001,0.005,0.01,0.02],
         },
     }
 }

@@ -12,7 +12,6 @@ plt.rcParams["pdf.fonttype"] = 42
 plt.rcParams["ps.fonttype"] = 42
 plt.rcParams["svg.fonttype"] = "none"
 
-# Your project imports
 from running import evaluate_policies_many_paths, _inf_folder_name
 from setupOgata import CONFIG, build_traders_args, build_env_kwargs
 from Ogata_fixedTimeGrid import PettingZooMarketMakerEnv
@@ -104,7 +103,6 @@ def load_algo_from_checkpoint(ckpt_dir: str):
         cfg, *_ = global_rllib_setup(CONFIG)
         algo = cfg.build()
         # restore can accept the checkpoint dir in many older versions;
-        # if your version needs a file path, point it to the "checkpoint_*" file inside.
         algo.restore(ckpt_dir)
         return algo
     except Exception as e:
@@ -351,7 +349,6 @@ def parse_args():
     p.add_argument("--n_paths", type=int, default=100)
     p.add_argument("--base_seed", type=int, default=10000)
 
-    # Default list exactly as in your message (note: 0.095 kept as-is)
     p.add_argument(
         "--ratios",
         type=float,

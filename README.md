@@ -447,6 +447,8 @@ The Optuna study database `mm_calibration2.db` stores calibration trials. A typi
 4. Run Optuna trials from the notebook or a Python driver.
 5. Transfer the selected parameters back into `CONFIG["hawkes"]`.
 
+The idea is simple - in the case of full market informedness ($\psi = 1$) we want the market price to follow the fundamental value with highest precision.
+
 ### 5. Train One Stationary Informedness Regime
 
 `train_one_informed_ratio` trains all policy families in a fixed-$\psi$ market and writes a checkpoint directory for that informedness level:
@@ -470,6 +472,8 @@ Each run writes:
 
 Set `resume_existing=True` to continue from the latest `iter_XXXX` checkpoint, or `overwrite_existing=True` to deliberately replace a previous run.
 
+In `test_ogata.ipynb` we can also run this under section "Train a single model" where we can choose the `RESUME_FROM_CHECKPOINT` and `num_iterations` parameters. 
+
 ### 6. Train a Stationary Informedness Sweep
 
 `train_sweep_informed_ratios` repeats stationary training across several values of $\psi$:
@@ -484,27 +488,31 @@ train_sweep_informed_ratios(
 )
 ```
 
-This is the workflow behind the baseline comparison of terminal wealth across informedness ratios.
+This is the workflow behind the baseline comparison of terminal wealth across informedness ratios. It trains a seperate model in each setup and then admits the model. Importantly, due to computational requirements the training takes several hours. 
 
 ### 7. Train Non-Stationary Regime Models
 
-Non-stationary experiments are controlled by `CONFIG["regime"]`. The implementation supports fixed and random regime changes, single and multiple changes, known and unknown regime variants, and exponential waiting-time regimes.
+Non-stationary experiments are controlled by `CONFIG["regime"]`. The implementation supports fixed and random regime changes, single and multiple changes, known and unknown regime variants, and exponential waiting-time regimes. Regimes differ by how the volatility of the fundamental process and informed value change throughout a single episode.
 
 ```python
 from running import train_sweep_regime_modes
 
 train_sweep_regime_modes(
     regime_plan=[
-        ("fixed_step_fixed_regime", [True, False]),
-        ("random_step_different_regimes", [True, False]),
-        ("fixed_multi_step_different_regimes", [True, False]),
-    ],
+    # ("fixed_step_fixed_regime", ["known", "unknown"]),
+    # ("random_step_fixed_regime", ["known", "unknown"]),
+    # ("random_step_different_regimes", ["known", "unknown"]),
+    # ("fixed_step_different_regimes", ["known", "unknown"]),
+    # ("fixed_multi_step_different_regimes", ["known", "unknown"]),
+    # ("random_multi_step_different_regimes", ["known", "unknown"]),
+    #("all", ["known", "unknown"]),
+],
     base_checkpoints_dir="regime_checkpoints",
     num_iterations_per_mode=50,
 )
 ```
 
-Use the `known` variants when agents should observe regime information in their local state, and `unknown` variants when the regime changes but agents must infer it indirectly from market behavior.
+Use the `known` variants when agents should observe regime information in their local state, and `unknown` variants when the regime changes but agents must infer it indirectly from market behavior. By leaving the whole array `["known", "unknown"]` we train both variants for a certain regime mode. 
 
 ### 8. Evaluate Policies on Many Paths
 

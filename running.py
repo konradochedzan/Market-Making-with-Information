@@ -128,12 +128,12 @@ def _load_training_history(path: str, policies_dict, fallback_log_path: str = No
         last_iter = int(payload.get("last_iter", 0))
         return metrics, last_iter
 
-    # fallback: if you have an old run_log, at least reconstruct rewards history
+    # fallback
     last_iter = 0
     if fallback_log_path and os.path.exists(fallback_log_path):
         recs = _read_jsonl(fallback_log_path)
         recs.sort(key=lambda r: int(r.get("iter", 0)))
-        # global reward was logged -> copy into every policy list (your plotting expects that)
+        # global reward was logged -> copy into every policy list 
         for r in recs:
             it = int(r.get("iter", 0))
             rew = r.get("episode_reward_mean", None)
@@ -1682,7 +1682,7 @@ def train_one_informed_ratio(
         start_iter = 0
         _sync_global_vars(algo, training_iteration=0, timestep=0)
 
-    # Aliases into metrics dict (same as your existing code)
+    # Aliases into metrics dict 
     training_entropy = metrics["training_entropy"]
     training_mean_rewards = metrics["training_mean_rewards"]
     training_vf_losses = metrics["training_vf_losses"]
@@ -1756,7 +1756,7 @@ def train_one_informed_ratio(
         with open(run_log_path, "a") as f:
             f.write(json.dumps(rec) + "\n")
 
-        # Learner stats (per-policy) + custom metrics (kept consistent with your previous prints)
+        # Learner stats (per-policy) + custom metrics 
         info = result.get("info", {}) or {}
         learner = info.get("learner", {}) or {}
 
@@ -1950,7 +1950,7 @@ def train_one_regime_mode(
         start_iter = 0
         _sync_global_vars(algo, training_iteration=0, timestep=0)
 
-    # Aliases into metrics dict (same as your existing code)
+    # Aliases into metrics dict
     training_entropy = metrics["training_entropy"]
     training_mean_rewards = metrics["training_mean_rewards"]
     training_vf_losses = metrics["training_vf_losses"]
@@ -2025,7 +2025,7 @@ def train_one_regime_mode(
         with open(run_log_path, "a") as f:
             f.write(json.dumps(rec) + "\n")
 
-        # Learner stats (per-policy) + custom metrics (kept consistent with your previous prints)
+        # Learner stats (per-policy) + custom metrics 
         info = result.get("info", {}) or {}
         learner = info.get("learner", {}) or {}
 

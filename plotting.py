@@ -49,7 +49,7 @@ POLICY_LABELS = {
     "Unknown policy": "Unknown policy",
 }
 
-POLICY_SHADE_PALETTE = {
+POLICY_SHADE_PALETTE_COLOR = {
     "cons": ["#1B5E20", "#2E7D32", "#43A047", "#66BB6A"],
     "agg": ["#B71C1C", "#C62828", "#D84315", "#E53935"],
     "quasi-inf-cons": ["#4A148C", "#6A1B9A", "#7B1FA2", "#8E24AA"],
@@ -57,7 +57,91 @@ POLICY_SHADE_PALETTE = {
     "Unknown policy": ["#424242", "#616161", "#757575", "#9E9E9E"],
 }
 
+POLICY_SHADE_PALETTE_GRAYSCALE = {
+    "agg": ["#000000", "#262626", "#404040", "#595959"],
+    "cons": ["#555555", "#6E6E6E", "#878787", "#A0A0A0"],
+    "quasi-inf-agg": ["#8A8A8A", "#9E9E9E", "#B2B2B2", "#C6C6C6"],
+    "quasi-inf-cons": ["#C4C4C4", "#ADADAD", "#969696", "#7F7F7F"],
+    "Unknown policy": ["#1A1A1A", "#666666", "#A6A6A6", "#D0D0D0"],
+}
+
+POLICY_SHADE_PALETTE_VAR_LINES = {
+    "agg": ["#111111", "#3A3A3A", "#5C5C5C", "#777777"],
+    "cons": ["#4A4A4A", "#686868", "#808080", "#969696"],
+    "quasi-inf-agg": ["#252525", "#555555", "#737373", "#8C8C8C"],
+    "quasi-inf-cons": ["#6B6B6B", "#858585", "#9B9B9B", "#B0B0B0"],
+    "Unknown policy": ["#000000", "#4D4D4D", "#7A7A7A", "#A6A6A6"],
+}
+
+POLICY_SHADE_PALETTE = POLICY_SHADE_PALETTE_COLOR
 POLICY_ORDER = ["agg", "cons", "quasi-inf-agg", "quasi-inf-cons", "Unknown policy"]
+PLOT_STYLES = {"grayscale", "var_lines", "color"}
+
+SERIES_STYLES_COLOR = {
+    "market_price": {"color": "#2A9D8F", "linestyle": "-"},
+    "fundamental_price": {"color": "#7F3C8D", "linestyle": "-"},
+    "market_mid": {"color": "#1F4E79", "linestyle": "-"},
+    "market_mid_before_trades": {"color": "#1F4E79", "linestyle": "-"},
+    "market_mid_after_trades": {"color": "#1F4E79", "linestyle": "-"},
+    "weighted_mid_before_trades": {"color": "#1F4E79", "linestyle": "-"},
+    "weighted_mid_after_trades": {"color": "#1F4E79", "linestyle": "-"},
+    "best_bid": {"color": "#1F4E79", "linestyle": "--"},
+    "best_ask": {"color": "#D1495B", "linestyle": "--"},
+    "best_bid_before_trades": {"color": "#1F4E79", "linestyle": "--"},
+    "best_ask_before_trades": {"color": "#D1495B", "linestyle": "--"},
+    "regime_informed_ratio": {"color": "#1F4E79", "linestyle": "-"},
+    "regime_volatility": {"color": "#7F3C8D", "linestyle": "-"},
+    "regime_known": {"color": "#2A9D8F", "linestyle": "-"},
+    "ogata_arrivals": {"color": "#616161", "linestyle": "None"},
+    "decision_times": {"color": "red", "linestyle": "None"},
+}
+
+SERIES_STYLES_GRAYSCALE = {
+    "market_price": {"color": "#000000", "linestyle": "-"},
+    "fundamental_price": {"color": "#8A8A8A", "linestyle": "-"},
+    "market_mid": {"color": "#4A4A4A", "linestyle": "-"},
+    "market_mid_before_trades": {"color": "#4A4A4A", "linestyle": "-"},
+    "market_mid_after_trades": {"color": "#4A4A4A", "linestyle": "-"},
+    "weighted_mid_before_trades": {"color": "#4A4A4A", "linestyle": "-"},
+    "weighted_mid_after_trades": {"color": "#4A4A4A", "linestyle": "-"},
+    "best_bid": {"color": "#5F5F5F", "linestyle": "-"},
+    "best_ask": {"color": "#B0B0B0", "linestyle": "-"},
+    "best_bid_before_trades": {"color": "#5F5F5F", "linestyle": "-"},
+    "best_ask_before_trades": {"color": "#B0B0B0", "linestyle": "-"},
+    "regime_informed_ratio": {"color": "#000000", "linestyle": "-"},
+    "regime_volatility": {"color": "#737373", "linestyle": "-"},
+    "regime_known": {"color": "#B0B0B0", "linestyle": "-"},
+    "ogata_arrivals": {"color": "#333333", "linestyle": "None"},
+    "decision_times": {"color": "#000000", "linestyle": "None"},
+}
+
+SERIES_STYLES_VAR_LINES = {
+    "market_price": {"color": "#111111", "linestyle": "-"},
+    "fundamental_price": {"color": "#555555", "linestyle": "--"},
+    "market_mid": {"color": "#222222", "linestyle": "-."},
+    "market_mid_before_trades": {"color": "#222222", "linestyle": "-."},
+    "market_mid_after_trades": {"color": "#222222", "linestyle": "-."},
+    "weighted_mid_before_trades": {"color": "#222222", "linestyle": "-."},
+    "weighted_mid_after_trades": {"color": "#222222", "linestyle": "-."},
+    "best_bid": {"color": "#333333", "linestyle": ":"},
+    "best_ask": {"color": "#777777", "linestyle": "--"},
+    "best_bid_before_trades": {"color": "#333333", "linestyle": ":"},
+    "best_ask_before_trades": {"color": "#777777", "linestyle": "--"},
+    "regime_informed_ratio": {"color": "#111111", "linestyle": "-"},
+    "regime_volatility": {"color": "#555555", "linestyle": "--"},
+    "regime_known": {"color": "#777777", "linestyle": "-."},
+    "ogata_arrivals": {"color": "#444444", "linestyle": "None"},
+    "decision_times": {"color": "#000000", "linestyle": "None"},
+}
+
+POLICY_LINESTYLES = {
+    "agg": "-",
+    "cons": "--",
+    "quasi-inf-agg": "-.",
+    "quasi-inf-cons": ":",
+    "Unknown policy": (0, (5, 2, 1, 2)),
+}
+BIN_LINESTYLES = ["-", "--", "-.", ":", (0, (5, 1)), (0, (3, 1, 1, 1))]
 
 ACADEMIC_STYLE = {
     "font.family": "serif",
@@ -148,9 +232,75 @@ def _formal_label(label: str) -> str:
     return key[:1].upper() + key[1:]
 
 
-def _policy_color(policy: str, idx: int = 0) -> str:
-    shades = POLICY_SHADE_PALETTE.get(policy, POLICY_SHADE_PALETTE["Unknown policy"])
+def _validate_plot_style(plot_style: str) -> str:
+    style = "grayscale" if plot_style is None else str(plot_style).strip().lower()
+    if style in {"grey", "gray", "greyscale"}:
+        style = "grayscale"
+    if style in {"lines", "varlines", "variable_lines", "variable-lines"}:
+        style = "var_lines"
+    if style not in PLOT_STYLES:
+        raise ValueError("plot_style must be 'grayscale', 'var_lines', or 'color'.")
+    return style
+
+
+def _policy_palette(plot_style: str):
+    style = _validate_plot_style(plot_style)
+    if style == "grayscale":
+        return POLICY_SHADE_PALETTE_GRAYSCALE
+    if style == "var_lines":
+        return POLICY_SHADE_PALETTE_VAR_LINES
+    return POLICY_SHADE_PALETTE_COLOR
+
+
+def _policy_color(policy: str, idx: int = 0, plot_style: str = "color") -> str:
+    palette = _policy_palette(plot_style)
+    shades = palette.get(policy, palette["Unknown policy"])
     return shades[idx % len(shades)]
+
+
+def _policy_linestyle(policy: str, plot_style: str = "color"):
+    if _validate_plot_style(plot_style) == "var_lines":
+        return POLICY_LINESTYLES.get(policy, POLICY_LINESTYLES["Unknown policy"])
+    return "-"
+
+
+def _series_style(series_key: str, plot_style: str = "color") -> dict:
+    style = _validate_plot_style(plot_style)
+    if style == "grayscale":
+        styles = SERIES_STYLES_GRAYSCALE
+    elif style == "var_lines":
+        styles = SERIES_STYLES_VAR_LINES
+    else:
+        styles = SERIES_STYLES_COLOR
+    return dict(styles.get(series_key, {"color": "#212121", "linestyle": "-"}))
+
+
+def _line_cycle(count: int, plot_style: str = "color"):
+    n = max(1, int(count))
+    style = _validate_plot_style(plot_style)
+    if style in {"grayscale", "var_lines"}:
+        if style == "grayscale":
+            colors = plt.cm.Greys(np.linspace(0.95, 0.30, n))
+        else:
+            colors = list(reversed(plt.cm.Greys(np.linspace(0.18, 0.82, n))))
+        if style == "var_lines":
+            linestyles = [BIN_LINESTYLES[i % len(BIN_LINESTYLES)] for i in range(n)]
+        else:
+            linestyles = ["-"] * n
+    else:
+        colors = plt.cm.viridis(np.linspace(0.15, 0.9, n))
+        linestyles = ["-"] * n
+    return [
+        {
+            "color": colors[i],
+            "linestyle": linestyles[i],
+        }
+        for i in range(n)
+    ]
+
+
+def _heatmap_cmap(plot_style: str = "color") -> str:
+    return "cividis" if _validate_plot_style(plot_style) == "color" else "Greys"
 
 
 def _style_axes(ax, xlabel: str, ylabel: str, title: str, *, legend: bool = True, grid: bool = True, legend_ncol: int = 1):
@@ -214,7 +364,8 @@ class Plotter:
                  policy_by_agent=None,
                  export_dir=None,
                  export_format="pdf",
-                 show_plots=True,):
+                 show_plots=True,
+                 plot_style="grayscale",):
 
         _apply_academic_style()
 
@@ -246,6 +397,7 @@ class Plotter:
         if self.export_format not in {"pdf", "svg"}:
             raise ValueError("export_format must be 'pdf' or 'svg'.")
         self.show_plots = bool(show_plots)
+        self.plot_style = _validate_plot_style(plot_style)
 
         configured_map = CONFIG.get("mm_types", {}) if isinstance(CONFIG, dict) else {}
         configured_map = configured_map if isinstance(configured_map, dict) else {}
@@ -317,7 +469,7 @@ class Plotter:
             self.event_depth_bid = None
             self.event_depth_ask = None
             self.has_event_depth = False
-        
+
         if event_lambda_ask is not None and event_lambda_bid is not None and self.event_times is not None:
             self.event_LA = np.asarray(event_lambda_ask, dtype=float)
             self.event_LB = np.asarray(event_lambda_bid, dtype=float)
@@ -457,7 +609,7 @@ class Plotter:
             x,
             np.full_like(x, y, dtype=float),
             s=8,
-            c="red",
+            c=_series_style("decision_times", self.plot_style)["color"],
             marker="o",
             zorder=3,
             label="_decision_times",
@@ -482,7 +634,7 @@ class Plotter:
 
     def _policy_display_name(self, policy_id: str) -> str:
         return _formal_label(POLICY_LABELS.get(policy_id, policy_id))
-    
+
     def _finalize_figure(self, fig, stem: str, *, tight_rect=None):
         if tight_rect is None:
             fig.tight_layout()
@@ -502,7 +654,7 @@ class Plotter:
             plt.show()
         else:
             plt.close(fig)
-            
+
     def _plot_grouped_series(
         self,
         x,
@@ -528,7 +680,8 @@ class Plotter:
                 ax.plot(
                     x,
                     y,
-                    color=_policy_color(policy_id, idx + 1),
+                    color=_policy_color(policy_id, idx + 1, self.plot_style),
+                    linestyle=_policy_linestyle(policy_id, self.plot_style),
                     linewidth=0.8,
                     alpha=0.25,
                 )
@@ -539,7 +692,8 @@ class Plotter:
             ax.plot(
                 x,
                 mean_series,
-                color=_policy_color(policy_id, 0),
+                color=_policy_color(policy_id, 0, self.plot_style),
+                linestyle=_policy_linestyle(policy_id, self.plot_style),
                 linewidth=2.0,
                 label=self._policy_display_name(policy_id),
             )
@@ -596,8 +750,8 @@ class Plotter:
             title = "Market and fundamental prices by decision step"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, mp, label=_formal_label("market_price"), color="#1F4E79")
-        ax.plot(x, fp, label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, mp, label=_formal_label("market_price"), **_series_style("market_price", self.plot_style))
+        ax.plot(x, fp, label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and self.ogata_event_times is not None and self.ogata_event_prices is not None:
             # optional overlay of raw Ogata arrivals
@@ -607,7 +761,7 @@ class Plotter:
                 marker="x",
                 s=15,
                 label="Ogata arrivals",
-                color="#616161",
+                color=_series_style("ogata_arrivals", self.plot_style)["color"],
             )
             self._mark_decision_times_on_axis()
 
@@ -738,7 +892,7 @@ class Plotter:
             x1=x1,
             y0=-0.5,
             y1=L - 0.5,
-            cmap="cividis",
+            cmap=_heatmap_cmap(self.plot_style),
         )
         cbar = fig.colorbar(mesh, ax=ax)
         cbar.set_label(_formal_label("qty"))
@@ -767,7 +921,7 @@ class Plotter:
             x1=x1,
             y0=-0.5,
             y1=L - 0.5,
-            cmap="cividis",
+            cmap=_heatmap_cmap(self.plot_style),
         )
         cbar = fig.colorbar(mesh, ax=ax)
         cbar.set_label(_formal_label("qty"))
@@ -861,7 +1015,7 @@ class Plotter:
             x1=x1,
             y0=-0.5,
             y1=L - 0.5,
-            cmap="cividis",
+            cmap=_heatmap_cmap(self.plot_style),
         )
         cbar = fig.colorbar(mesh, ax=ax)
         cbar.set_label(_formal_label("qty"))
@@ -890,7 +1044,7 @@ class Plotter:
             x1=x1,
             y0=-0.5,
             y1=L - 0.5,
-            cmap="cividis",
+            cmap=_heatmap_cmap(self.plot_style),
         )
         cbar = fig.colorbar(mesh, ax=ax)
         cbar.set_label(_formal_label("qty"))
@@ -927,8 +1081,8 @@ class Plotter:
             xlabel = "step"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, self.pre_mid_series, label=_formal_label("market_mid_before_trades"), color="#1F4E79")
-        ax.plot(x, self.fundamental_prices[1:], label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, self.pre_mid_series, label=_formal_label("market_mid_before_trades"), **_series_style("market_mid_before_trades", self.plot_style))
+        ax.plot(x, self.fundamental_prices[1:], label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and self._has_ogata_data():
             self._mark_decision_times_on_axis()
@@ -970,9 +1124,9 @@ class Plotter:
             title = "Mid, market and fundamental (decision steps)"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, mid_post, label=_formal_label("market_mid"), color="#1F4E79")
-        ax.plot(x, mp, label=_formal_label("market_price"), color="#2A9D8F")
-        ax.plot(x, fp, label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, mid_post, label=_formal_label("market_mid"), **_series_style("market_mid", self.plot_style))
+        ax.plot(x, mp, label=_formal_label("market_price"), **_series_style("market_price", self.plot_style))
+        ax.plot(x, fp, label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and self._has_ogata_data():
             self._mark_decision_times_on_axis()
@@ -1009,8 +1163,8 @@ class Plotter:
             title = "Prices vs time steps (after trades)"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, mp, label=_formal_label("market_price"), color="#2A9D8F")
-        ax.plot(x, fp, label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, mp, label=_formal_label("market_price"), **_series_style("market_price", self.plot_style))
+        ax.plot(x, fp, label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and self._has_ogata_data():
             self._mark_decision_times_on_axis()
@@ -1053,9 +1207,9 @@ class Plotter:
             title = "Top-of-book (decision steps)"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, mp, label=_formal_label("market_price"), color="#2A9D8F")
-        ax.plot(x, bb, label=_formal_label("best_bid"), linestyle="--", color="#1F4E79")
-        ax.plot(x, ba, label=_formal_label("best_ask"), linestyle="--", color="#D1495B")
+        ax.plot(x, mp, label=_formal_label("market_price"), **_series_style("market_price", self.plot_style))
+        ax.plot(x, bb, label=_formal_label("best_bid"), **_series_style("best_bid", self.plot_style))
+        ax.plot(x, ba, label=_formal_label("best_ask"), **_series_style("best_ask", self.plot_style))
 
         if m == "time" and self._has_ogata_data():
             self._mark_decision_times_on_axis()
@@ -1088,9 +1242,9 @@ class Plotter:
             xlabel = "step"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, self.market_prices[1:], label=_formal_label("market_price"), color="#2A9D8F")
-        ax.plot(x, self.pre_best_bid_series, label=_formal_label("best_bid_before_trades"), linestyle="--", color="#1F4E79")
-        ax.plot(x, self.pre_best_ask_series, label=_formal_label("best_ask_before_trades"), linestyle="--", color="#D1495B")
+        ax.plot(x, self.market_prices[1:], label=_formal_label("market_price"), **_series_style("market_price", self.plot_style))
+        ax.plot(x, self.pre_best_bid_series, label=_formal_label("best_bid_before_trades"), **_series_style("best_bid_before_trades", self.plot_style))
+        ax.plot(x, self.pre_best_ask_series, label=_formal_label("best_ask_before_trades"), **_series_style("best_ask_before_trades", self.plot_style))
 
         if m == "time" and self._has_ogata_data():
             self._mark_decision_times_on_axis()
@@ -1125,7 +1279,7 @@ class Plotter:
         bins: None (all), int (single bin), or list/tuple of bin indices
         plot_delta: if True, plot changes between consecutive event timestamps
         use_step: if True, use step plot (piecewise-constant look)
-        mark_decision_times: overlays decision times (red dots) when available
+        mark_decision_times: overlays decision times when available
         """
         if not getattr(self, "has_event_lambda", False) or self.event_times is None:
             raise RuntimeError("No event-time lambdas available. Initialize Plotter with event_lambda_ask and event_lambda_bid.")
@@ -1159,13 +1313,13 @@ class Plotter:
                 title = f"{title_prefix}-side intensities by size bin (event time)"
 
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            colors = plt.cm.viridis(np.linspace(0.15, 0.9, len(idx)))
+            line_styles = _line_cycle(len(idx), self.plot_style)
             display_names = _bin_display_names(K)
             for j, k in enumerate(idx):
                 if use_step and not plot_delta:
-                    ax.step(xx, y[:, j], where="post", label=display_names[k], color=colors[j])
+                    ax.step(xx, y[:, j], where="post", label=display_names[k], **line_styles[j])
                 else:
-                    ax.plot(xx, y[:, j], label=display_names[k], color=colors[j])
+                    ax.plot(xx, y[:, j], label=display_names[k], **line_styles[j])
 
             if mark_decision_times and self._has_ogata_data():
                 self._mark_decision_times_on_axis()
@@ -1208,12 +1362,12 @@ class Plotter:
 
         K = self.LA.shape[1] if self.LA.size > 0 else (self.LB.shape[1] if self.LB.size > 0 else 0)
         bin_names = _bin_display_names(K)
-            
+
         if self.LA.size > 0:
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            colors = plt.cm.viridis(np.linspace(0.15, 0.9, self.LA.shape[1]))
+            line_styles = _line_cycle(self.LA.shape[1], self.plot_style)
             for k in range(self.LA.shape[1]):
-                ax.plot(x[1:], self.LA[1:, k], label=bin_names[k], color=colors[k])
+                ax.plot(x[1:], self.LA[1:, k], label=bin_names[k], **line_styles[k])
             if m == "time" and has_time:
                 self._mark_decision_times_on_axis()
             _style_axes(
@@ -1230,9 +1384,9 @@ class Plotter:
 
         if self.LB.size > 0:
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            colors = plt.cm.viridis(np.linspace(0.15, 0.9, self.LB.shape[1]))
+            line_styles = _line_cycle(self.LB.shape[1], self.plot_style)
             for k in range(self.LB.shape[1]):
-                ax.plot(x[1:], self.LB[1:, k], label=bin_names[k], color=colors[k])
+                ax.plot(x[1:], self.LB[1:, k], label=bin_names[k], **line_styles[k])
             if m == "time" and has_time:
                 self._mark_decision_times_on_axis()
             _style_axes(
@@ -1271,7 +1425,7 @@ class Plotter:
                 x1=ask_mask_mat.shape[1] - 0.5,
                 y0=-0.5,
                 y1=M - 0.5,
-                cmap="cividis",
+                cmap=_heatmap_cmap(self.plot_style),
                 vmin=0,
                 vmax=1,
             )
@@ -1297,7 +1451,7 @@ class Plotter:
                 x1=bid_mask_mat.shape[1] - 0.5,
                 y0=-0.5,
                 y1=M - 0.5,
-                cmap="cividis",
+                cmap=_heatmap_cmap(self.plot_style),
                 vmin=0,
                 vmax=1,
             )
@@ -1353,8 +1507,8 @@ class Plotter:
             xlabel = "step"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, weighted_mid, label=_formal_label("weighted_mid_after_trades"), color="#1F4E79")
-        ax.plot(x, self.fundamental_prices, label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, weighted_mid, label=_formal_label("weighted_mid_after_trades"), **_series_style("weighted_mid_after_trades", self.plot_style))
+        ax.plot(x, self.fundamental_prices, label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and has_time:
             self._mark_decision_times_on_axis()
@@ -1423,8 +1577,8 @@ class Plotter:
             xlabel = "step"
 
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-        ax.plot(x, weighted_mid_pre, label=_formal_label("weighted_mid_before_trades"), color="#1F4E79")
-        ax.plot(x, self.fundamental_prices[1:], label=_formal_label("fundamental_price"), color="#7F3C8D")
+        ax.plot(x, weighted_mid_pre, label=_formal_label("weighted_mid_before_trades"), **_series_style("weighted_mid_before_trades", self.plot_style))
+        ax.plot(x, self.fundamental_prices[1:], label=_formal_label("fundamental_price"), **_series_style("fundamental_price", self.plot_style))
 
         if m == "time" and has_time:
             self._mark_decision_times_on_axis()
@@ -1465,13 +1619,13 @@ class Plotter:
         fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
 
         if use_bins:
-            sc = ax.scatter(times, y, c=y, s=35, marker="o", cmap="viridis", edgecolors="none")
+            sc = ax.scatter(times, y, c=y, s=35, marker="o", cmap=_heatmap_cmap(self.plot_style), edgecolors="none")
             ax.set_yticks(sorted(np.unique(y)))
             cbar = fig.colorbar(sc, ax=ax)
             cbar.set_label("Size-bin index")
             ylabel = "Size-bin index"
         else:
-            ax.scatter(times, y, marker="|", s=50, label="Ogata trades", color="#1F4E79")
+            ax.scatter(times, y, marker="|", s=50, label="Ogata trades", color=_series_style("ogata_arrivals", self.plot_style)["color"])
             ax.set_yticks([])
             ylabel = "Event"
 
@@ -1519,13 +1673,16 @@ class Plotter:
                 return
             jumps = np.where(np.abs(np.diff(y)) > 0)[0] + 1
             for j in jumps:
-                ax.axvline(x[j], linestyle="--", alpha=0.25)
+                line_kwargs = {"linestyle": "--", "alpha": 0.25}
+                if self.plot_style != "color":
+                    line_kwargs["color"] = "#777777"
+                ax.axvline(x[j], **line_kwargs)
 
         # --- informed ratio (psi) ---
         x, y = _x_and_y(self.regime_informed_ratio)
         if y is not None:
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            ax.step(x, y, where="post", color="#1F4E79")
+            ax.step(x, y, where="post", **_series_style("regime_informed_ratio", self.plot_style))
             _mark_changes(ax, x, y)
             if m == "time" and has_time:
                 self._mark_decision_times_on_axis()
@@ -1544,7 +1701,7 @@ class Plotter:
         x, y = _x_and_y(self.regime_volatility)
         if y is not None:
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            ax.step(x, y, where="post", color="#7F3C8D")
+            ax.step(x, y, where="post", **_series_style("regime_volatility", self.plot_style))
             _mark_changes(ax, x, y)
             if m == "time" and has_time:
                 self._mark_decision_times_on_axis()
@@ -1563,7 +1720,7 @@ class Plotter:
         x, y = _x_and_y(self.regime_known)
         if y is not None:
             fig, ax = plt.subplots(figsize=FIGSIZE_STANDARD)
-            ax.step(x, y, where="post", color="#2A9D8F")
+            ax.step(x, y, where="post", **_series_style("regime_known", self.plot_style))
             _mark_changes(ax, x, y)
             if m == "time" and has_time:
                 self._mark_decision_times_on_axis()
@@ -1857,7 +2014,7 @@ def _looks_like_rllib_checkpoint_dir(path: str) -> bool:
 def _resolve_checkpoint_path(run_or_iter_dir: str) -> str:
     """
     Supports both:
-      - your custom iter_XXXX directory being the checkpoint itself, OR
+      - custom iter_XXXX directory being the checkpoint itself, OR
       - iter_XXXX containing a nested checkpoint_* directory.
     Returns the directory path that can be passed to PPO.from_checkpoint().
     """
@@ -1944,7 +2101,7 @@ def batch_evaluate_informed_ratio_folder(
     out_basename: str = "batch_eval_all_informed",
     choose_iter: str = "latest",   # "latest" (default) or e.g. "iter_0196"
     extra_env_overrides: dict = None,  # e.g. {"sigma": 0.02} if you want to force it
-    eval_regime_modes=None, 
+    eval_regime_modes=None,
     run_folders=None,
 
 ):
@@ -2093,7 +2250,7 @@ def batch_evaluate_informed_ratio_folder(
                 )
 
             CONFIG["regime"]["enabled"] = True
-            CONFIG["regime"]["modes"] = str(folder_mode)  # existing key in your CONFIG
+            CONFIG["regime"]["modes"] = str(folder_mode)  # existing key in CONFIG
             CONFIG["regime"]["mode"] = str(folder_mode)   # backward-compat if env reads 'mode'
             CONFIG["regime"][setup_key]["known"] = bool(folder_known)
 
