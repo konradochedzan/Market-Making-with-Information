@@ -837,7 +837,7 @@ If you use this work, cite the preprint:
 
 ```bibtex
 @misc{ochedzan2026marketinformedness,
-  title  = {The Impact of Market Informedness on Market Makers' Profitability},
+  title  = {Market Informedness and Market-Maker Profitability: The Trade-Off Between Adverse Selection and Price Discovery},
   author = {Konrad Ochędzan and Nino Antulov-Fantulin},
   year   = {2026},
   eprint = {2606.05882},
